@@ -1,0 +1,19 @@
+services:
+  # Yalnız derlenir (profil yüzünden çalıştırılmaz); server imajı ps5grab'ı buradan alır.
+  grab:
+    build: grab
+    image: altyazi-grab
+    profiles: ["yalniz-derleme"]
+  altyazi:
+    build:
+      context: server
+      additional_contexts:
+        grabimg: service:grab
+      args:
+        GRAB_IMAGE: grabimg
+    image: altyazi-server
+    container_name: altyazi
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data

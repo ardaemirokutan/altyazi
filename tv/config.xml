@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets"
+        id="http://yourdomain/Altyazi" version="1.0.0" viewmodes="maximized">
+  <tizen:application id="AltyaziTV1.Altyazi" package="AltyaziTV1" required_version="3.0"/>
+  <content src="index.html"/>
+  <access origin="*" subdomains="true"/>
+  <feature name="http://tizen.org/feature/screen.size.all"/>
+  <icon src="icon.png"/>
+  <tizen:profile name="tv-samsung"/>
+  <name>Altyazi</name>
+  <tizen:privilege name="http://tizen.org/privilege/tv.window"/>
+  <tizen:privilege name="http://tizen.org/privilege/internet"/>
+  <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
+  <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="disable" encryption="disable" install-location="auto"/>
+    <tizen:metadata key="http://samsung.com/tv/metadata/use.game.mode" value="true" />
+</widget>

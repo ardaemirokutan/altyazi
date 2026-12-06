@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0D0F12">
+<title>Altyazı</title><link rel="stylesheet" href="css/panel.css"></head>
+<body>
+<div class="app">
+<header class="ust">
+  <div class="marka"><i aria-hidden="true"></i>Altyazı</div>
+  <button id="pill" class="pill" type="button" aria-label="Canlı sekmesine dön"><i id="pillDot"></i><span id="pillTx">Bağlanıyor</span></button>
+  <div class="prof"><select id="profSel" aria-label="Profil"></select><button id="pMenu" class="kd" type="button" aria-expanded="false">Yönet</button></div>
+  <div id="pAct" class="pact" hidden><button id="pAdd" class="kd" type="button">Ekle</button><button id="pCopy" class="kd" type="button">Kopya</button><button id="pDel" class="kd" type="button">Sil</button></div>
+</header>
+
+<div id="saglik" class="uyari" role="alert" hidden></div>
+
+<nav id="nav" aria-label="Bölümler">
+  <button data-t="canli" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M7 14h6M15 14h2M7 11h3M12 11h5"/></svg>Canlı</button>
+  <button data-t="bolge"><svg viewBox="0 0 24 24"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><rect x="8" y="10" width="8" height="4" rx="1"/></svg>Bölge</button>
+  <button data-t="ceviri"><svg viewBox="0 0 24 24"><path d="M4 6h8M8 4v2c0 4-2 7-5 8M6 9c1 2 3 4 6 5"/><path d="M13 20l4-9 4 9M14.5 17h5"/></svg>Çeviri</button>
+  <button data-t="gorunum"><svg viewBox="0 0 24 24"><path d="M5 19L12 5l7 14M8 14h8"/></svg>Görünüm</button>
+  <button data-t="ayar"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Ayar</button>
+</nav>
+
+<main>
+<section id="canli" class="tab on">
+  <div class="sol">
+    <div class="durum" id="durum" data-d="idle">
+      <div class="durum-satir"><div class="durum-ad"><i id="dot" class="idle"></i><span id="stText">Bağlanıyor</span></div><span id="autoBadge" class="oto" hidden>OTOMATİK</span></div>
+      <div class="durum-alt" id="stDetail"></div>
+      <div class="durum-alt" id="autoLine"></div>
+      <div class="durum-alt" id="costLine"></div>
+      <div class="zincir" aria-label="Bağlantı zinciri">
+        <div class="halka" id="hPs5"><b><svg viewBox="0 0 24 24"><path d="M6 15c-2 0-3 1-3 2s2 1 4 0l3-1M18 15c2 0 3 1 3 2s-2 1-4 0l-3-1M9 4v14M9 4c4 0 6 1 6 4s-2 3-6 3"/></svg></b>PS5</div>
+        <div class="bag" id="b1"></div>
+        <div class="halka" id="hSun"><b><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01M8 16.5h.01"/></svg></b>Sunucu</div>
+        <div class="bag" id="b2"></div>
+        <div class="halka" id="hTv"><b><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M9 20h6"/></svg></b>TV</div>
+      </div>
+      <p class="zinc-not" id="zincNot"></p>
+    </div>
+    <div class="kumanda"><div class="kumanda-ic">
+      <button id="go" class="ana" type="button">Başlat</button>
+      <button id="test" class="deneme" type="button" title="TV'ye deneme altyazısı gönder">Deneme gönder</button>
+    </div></div>
+  </div>
+  <div class="sag">
+    <div class="akis-bas"><h2>Altyazı akışı</h2>
+      <div class="sec" role="group" aria-label="Akış görünümü"><button type="button" id="vNow" aria-pressed="true">Şimdi</button><button type="button" id="vHist" aria-pressed="false">Geçmiş</button></div></div>
+    <div id="feed" class="feed" aria-live="polite"><p class="empty">Henüz altyazı yok.</p></div>
+    <div id="hist" class="feed" hidden></div>
+  </div>
+</section>
+
+<section id="bolge" class="tab">
+  <h2>Okuma bölgesi</h2>
+  <p class="hint">Son karede altyazının çıktığı yeri turuncu kutuyla çerçevele. Kutuyu sürükle, köşelerden boyutlandır. Dar tut: plaka, tabela ve tuş ipuçları dışarıda kalsın.</p>
+  <div id="stage"><img id="frame" alt="Son kare" draggable="false">
+    <div id="box" class="box"><i class="tag">Altyazı</i><b data-c="tl"></b><b data-c="tr"></b><b data-c="bl"></b><b data-c="br"></b></div>
+    <div id="pbox" class="box" hidden><i class="tag">Telefon</i><b data-c="tl"></b><b data-c="tr"></b><b data-c="bl"></b><b data-c="br"></b></div></div>
+  <p id="frameMsg" class="hint"></p>
+  <div id="oranlar" class="oranlar"></div>
+  <div class="grup"><label class="oge sw"><span>Telefon alanı<small>Oyundaki mesaj balonlarının çıktığı yer.</small></span><input type="checkbox" id="phoneOn"></label></div>
+  <p class="ipucu" id="telNot">GTA 6 için telefon alanı henüz bilinmiyor. Oyunda bir mesaj ekrandayken kareyi yenile ve kutuyu gerçek mesajın üstüne sen seç.</p>
+  <h2>Ek bölgeler</h2>
+  <p class="hint">Bildirim, ekranın üstündeki mesaj, yardım kutusu, görev hedefi. En çok 4; her biri birkaç karede bir okunur. Bildirim kısa sürse de Türkçesi okunacak kadar ekranda kalır.</p>
+  <div class="grup" id="areas"></div>
+  <div class="row"><button id="addArea" class="ikincil" type="button">Ek bölge ekle</button></div>
+  <div class="row"><button id="reload" class="ikincil" type="button">Kareyi yenile</button><button id="saveRegion" class="ana-k" type="button">Bölgeleri kaydet</button></div>
+</section>
+
+<section id="ceviri" class="tab">
+  <h2>Oyun</h2>
+  <div class="grup pad">
+    <label>Oyun adı<input id="game_name" data-k="game_name" autocomplete="off"></label>
+    <label>Çevirmene not<textarea id="instruction" data-k="instruction" rows="4" placeholder="Örn: Genç, günlük bir dil kullan. Küfürleri yumuşatma."></textarea></label>
+  </div>
+  <h2>Sözlük</h2>
+  <p class="hint">İngilizce → Türkçe. Çeviride bu karşılıklar kullanılır.</p>
+  <div class="grup"><div id="gloss"></div><button id="addGloss" class="ekle" type="button">+ Satır ekle</button></div>
+  <h2>Yok sayılacak ifadeler</h2>
+  <p class="hint">Oyunun sabit yazıları (WANTED, Press [X], radyo adı) çevrilmez ve kapatılmaz. Satırın tamamı eşleşmeli, büyük/küçük harf fark etmez, * joker. Rakam/para/saat zaten yok sayılır. En çok 50.</p>
+  <div class="grup"><div id="ign"></div><button id="addIgn" class="ekle" type="button">+ İfade ekle</button></div>
+  <h2>Görülen isimler</h2>
+  <p class="hint">Oyunda geçen konuşmacılar. Dokununca çevrilmeyen isim olarak sözlüğe girer.</p>
+  <div id="seen" class="seen"></div>
+</section>
+
+<section id="gorunum" class="tab">
+  <div class="onizle-kap"><div id="pv"><div id="pvEn">We got to trust him, I mean it.</div><div id="pvSub"><span class="n">Lucia:</span> Ne yaptığını sanıyorsun, bana güvenmelisin.</div></div>
+    <p class="hint" id="pvNot">Taklit sahne. Gerçek yerleşim TV'de, İngilizcenin kapladığı kutuya göre belirlenir.</p></div>
+  <h2>Türkçe nereye yazılsın?</h2>
+  <div class="yerlesim" role="group" aria-label="Yerleşim">
+    <button type="button" data-yer="cover" aria-pressed="true"><span class="oneri">Önerilen</span><b>Kapat</b><span>İngilizcenin tam üstüne oturur, oyunun kendi altyazısı gibi.</span></button>
+    <button type="button" data-yer="fixed" aria-pressed="false"><span class="oneri gri">Yedek</span><b>Sabit</b><span>Alttan sabit kutuda; İngilizce de görünür.</span></button>
+  </div>
+  <h2>Yama</h2>
+  <div class="yerlesim" role="group" aria-label="Yama">
+    <button type="button" data-yama="kutu" aria-pressed="true"><span class="oneri">Önerilen</span><b>Koyu kutu</b><span>İngilizceyi sabit koyu kutuyla örter; renk değişmez, titremez.</span></button>
+    <button type="button" data-yama="oyun" aria-pressed="false"><span class="oneri gri">Eski</span><b>Oyun rengi</b><span>Oyunun zemin rengini taklit eder; HDR TV'de leke gibi görünebilir.</span></button>
+  </div>
+  <h2>Altyazı stili</h2>
+  <div class="yerlesim stil" role="group" aria-label="Altyazı stili">
+    <button type="button" data-tema="mevcut" aria-pressed="true"><i class="sr t0"><em>Lucia:</em> Bana güvenmelisin.</i><b>Mevcut</b><span>Bugünkü görünüm.</span></button>
+    <button type="button" data-tema="kontur" aria-pressed="false"><i class="sr t1"><em>Lucia:</em> Bana güvenmelisin.</i><b>Kontur</b><span>Kalın siyah kontur, kutu yok; oyun altyazısı gibi.</span></button>
+    <button type="button" data-tema="serit" aria-pressed="false"><i class="sr t2"><em>LUCIA</em>Bana güvenmelisin.</i><b>Şerit</b><span>Koyu yarı saydam kutu, ad ayrı satırda.</span></button>
+    <button type="button" data-tema="sinema" aria-pressed="false"><i class="sr t3"><em>LUCIA</em>Bana güvenmelisin.</i><b>Sinema</b><span>Kutusuz, alt kenarda yumuşak karartma, ad üstte.</span></button>
+  </div>
+  <small class="hint">Şeritler sistem yazı tipiyle taklittir; TV kendi yazı tipini kullanır. Yalnız Kapat yerleşimini etkiler.</small>
+  <h2>Yazı</h2>
+  <div class="grup pad">
+    <label>Yazı boyutu <output id="o_fs"></output><input type="range" id="fs" min="36" max="96"></label>
+    <small class="hint">36 px (1080p) en küçük. Kapat yerleşiminde TV boyutu İngilizce metne göre ölçer; bu ayar şimdilik sabit yerleşimi ve alt sınırı belirler.</small>
+    <div id="oyunAyar">
+    <label>Yama parlaklığı <output id="o_cg"></output><input type="range" id="cg" min="50" max="150" step="5"></label>
+    <small class="hint">Yama rengi Remote Play görüntüsünden (SDR) ölçülür. TV oyunu HDR gösteriyorsa yama çevresinden koyu ya da açık kalabilir; TV'ye bakarak ayarla.</small>
+    </div>
+    <div id="sabitAyar">
+      <label>Alt boşluk <output id="o_bp"></output><input type="range" id="bp" min="0" max="40"></label>
+      <label>Arka plan saydamlığı <output id="o_bo"></output><input type="range" id="bo" min="0" max="100"></label>
+      <div class="row"><label class="c">Yazı rengi<input type="color" id="tc"></label><label class="c">Arka plan<input type="color" id="bc"></label></div>
+    </div>
+  </div>
+  <h2>Konuşmacı renkleri</h2>
+  <div class="grup"><div id="names"></div><button id="addName" class="ekle" type="button">+ Konuşmacı ekle</button></div>
+  <p class="hint">Renk tek başına bilgi değildir; ad her zaman yazılır.</p>
+  <p class="ipucu">Oyundaki altyazı ayarı: Subtitles &amp; Captions içinde boyutu Medium ya da Large yap, Background seçeneği varsa açık tut: koyu yama koyu zeminin üstünde sınır belli etmez. Açık ve kapalıyı TV'de dene, hangisi daha iyiyse onu seç. Menü adları kılavuzdan, doğrulanmadı; kendi PS5'inde kontrol et.</p>
+</section>
+
+<section id="ayar" class="tab">
+  <h2>Otomatik</h2>
+  <div class="grup"><label class="oge sw"><span>Otomatik başlat<small>PS5 hazır ve TV bağlıyken kendiliğinden başlar.</small></span><input type="checkbox" id="auto"></label></div>
+  <h2>Çeviri motoru</h2>
+  <div class="grup pad">
+    <label>Motor<select id="engine" data-k="engine"><option value="claude">Claude</option><option value="local">Yerel</option></select></label>
+    <label>Claude API anahtarı<input type="password" id="key" autocomplete="off" placeholder=""></label>
+    <small class="hint" id="keyHint"></small>
+  </div>
+  <div class="grup"><label class="oge sw"><span>Hızlı önizleme<small>Claude beklenirken yerel çeviri hemen çıkar, Claude gelince yerinde düzelir.</small></span><input type="checkbox" id="hybrid"></label></div>
+  <h2>Bildirimler</h2>
+  <div class="grup"><label class="oge sw"><span>ntfy bildirimleri<small>Çeviri ya da görüntü uzun süre bozulursa telefona haber verir.</small></span><input type="checkbox" id="nEn"></label></div>
+  <div class="grup pad"><label>ntfy konusu<input id="nTopic" autocomplete="off" maxlength="64" placeholder="sunucu"></label>
+    <small class="hint">Harf, rakam, _ ve - (en çok 64). Telefonda ntfy uygulamasında aynı konuya abone ol.</small></div>
+  <h2>PS5</h2>
+  <div class="grup pad">
+    <label>PS5 IP adresi<input id="host" inputmode="decimal" autocomplete="off" placeholder="192.168.1.x"></label>
+    <label>TV HDMI girişi<select id="hdmi"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+    <small class="hint">PS5'e modemden sabit IP ver, kablolu bağlantı daha kararlıdır.</small>
+    <label>PSN Account-ID<input id="acc" autocomplete="off" spellcheck="false" placeholder="base64, chiaki-ng'den"></label>
+    <label>PIN<input id="pin" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="8 hane"></label>
+    <div><button id="kayit" class="kd" type="button">PS5'i bağla</button></div>
+    <small class="hint">Bir kez yapılır. Önce IP ve Account-ID'yi yaz, sonra PS5'te Ayarlar &gt; Sistem &gt; Uzaktan Oynatma &gt; Cihazı Bağla. PIN kısa süre geçerli. PC'de CouchSubs kapalı olsun.</small>
+  </div>
+  <h2>Panel şifresi</h2>
+  <div class="grup pad">
+    <label>Yeni şifre<input type="password" id="yeniSifre" autocomplete="new-password" minlength="6" maxlength="200" placeholder="en az 6 karakter"></label>
+    <div><button id="sifreDeg" class="kd" type="button">Panel şifresini değiştir</button></div>
+    <small class="hint">Değişince diğer cihazlardaki oturumlar kapanır, yeniden giriş gerekir.</small>
+  </div>
+  <h2>Takılırsa</h2>
+  <ol class="adimlar">
+    <li>PS5'i dinlenme moduna al, tekrar aç.</li>
+    <li>PC'de CouchSubs açıksa kapat: PS5 aynı anda tek bağlantı kabul eder.</li>
+  </ol>
+  <p id="saved" class="hint"></p>
+</section>
+</main>
+</div>
+<div id="giris" class="giris" hidden><form id="gForm" class="giris-kutu">
+  <div class="marka"><i aria-hidden="true"></i>Altyazı</div>
+  <h1 id="gBaslik">Panel şifresi</h1>
+  <p class="hint" id="gNot">Ev ağından ayar değiştirmek için şifre gerekiyor.</p>
+  <label>Şifre<input type="password" id="gSifre" autocomplete="current-password" minlength="6" maxlength="200" required></label>
+  <p class="giris-hata" id="gHata" role="alert"></p>
+  <button class="ana" type="submit" id="gBtn">Giriş</button>
+</form></div>
+<div id="toast" role="status"></div>
+<script src="js/panel.js"></script>
+</body></html>
